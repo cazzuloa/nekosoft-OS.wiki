@@ -1,0 +1,38 @@
+= Sauvegarde Borg =
+
+Script : <tt>scripts/02-backup.sh</tt>
+<pre>
+sudo bash 02-backup.sh
+</pre>
+
+== Principe ==
+Sauvegarde chiffrée quotidienne avec BorgBackup.
+Contenu : <tt>/var/www/html</tt> + dump SQL + <tt>/home</tt> + <tt>/etc/forgejo</tt> + <tt>/etc/apache2</tt>
+
+== Initialisation ==
+* Dépôt : <tt>/var/backups/nekosoft-borg</tt>, droits 700
+* Chiffrement : <tt>borg init --encryption=repokey-blake2</tt>
+* Passphrase générée une fois : <tt>/root/.borg-passphrase</tt> (600, root-only)
+
+== Script quotidien /usr/local/bin/nekosoft-backup.sh ==
+<pre>
+mysqldump --all-databases | gzip > /var/backups/all-databases.sql.gz
+borg create --compression lz4 "$REPO::{now:%Y-%m-%d_%H:%M}" /var/www/html /var/backups/all-databases.sql.gz /home /etc/forgejo /etc/apache2 --exclude '/home/*/.cache'
+borg prune --keep-daily=7 --keep-weekly=4 --keep-monthly=6
+borg compact
+</pre>
+Cron :
+<pre>
+0 2 * * * root /usr/local/bin/nekosoft-backup.sh >> /var/log/nekosoft-backup.log 2>&1
+</pre>
+
+== Vérifications démo ==
+<pre>
+borg list /var/backups/nekosoft-borg
+borg info /var/backups/nekosoft-borg
+</pre>
+La sortie <tt>borg info</tt> prouve le chiffrement repokey.
+
+Voir suite : [[Bureau-et-navigateur]]
+
+[[Catégorie:SAE103]]
