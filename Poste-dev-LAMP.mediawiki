@@ -1,0 +1,31 @@
+= Poste dev LAMP =
+
+Script : <tt>scripts/00-install-all.sh</tt>
+Usage dans la VM Trisquel :
+<pre>
+sudo bash 00-install-all.sh
+</pre>
+
+== Paquets installés ==
+apache2, mariadb-server, php, libapache2-mod-php, php-mysql, php-cli, php-mbstring, php-zip, php-gd, php-curl, phpmyadmin, geany, geany-plugins, abrowser, abrowser-locale-fr, openssh-server, borgbackup, gnupg, wget, curl, unzip
+
+== Configuration appliquée ==
+* Activation phpMyAdmin :
+<pre>
+ln -s /etc/phpmyadmin/apache.conf /etc/apache2/conf-available/phpmyadmin.conf
+a2enconf phpmyadmin
+</pre>
+* Services : <tt>systemctl enable --now apache2 mariadb ssh</tt>
+* MariaDB : <tt>root@localhost</tt> en <tt>mysql_native_password</tt> avec mot de passe <tt>nekosoft-root</tt>
+* Web : <tt>/var/www/html</tt> en <tt>www-data:www-data 775</tt> + bit <tt>g+s</tt>, dev ajouté au groupe <tt>www-data</tt>
+* Test PHP : <tt>/var/www/html/info.php</tt> avec <tt>phpinfo()</tt>
+
+== Vérifications ==
+# <tt>http://localhost/info.php</tt> - PHP OK
+# <tt>http://localhost/phpmyadmin</tt> — login root / nekosoft-root
+# <tt>ls -l /var/www/html</tt> — droits 775
+# <tt>systemctl status apache2 mariadb ssh</tt>
+
+Voir suite : [[Forgejo-local]]
+
+[[Catégorie:SAE103]]
