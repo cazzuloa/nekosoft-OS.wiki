@@ -1,0 +1,43 @@
+= Fabrication ISO avec Cubic =
+
+== Principe ==
+Cubic ouvre l'ISO Trisquel Mini en chroot. On y est déjà root, mais systemd ne tourne pas.
+Donc : installation + <tt>systemctl enable</tt>, jamais <tt>start</tt> ni <tt>--now</tt>.
+
+Script de référence : <tt>scripts/cubic-chroot.sh</tt>
+
+== Préparation ==
+# Dans Cubic, onglet Files, copier <tt>nekosoft-wallpaper-1920x1080.png</tt> vers <tt>/tmp/wall.png</tt>
+# Ou depuis le host :
+<pre>
+cd /dossier_du_projet
+python3 -m http.server 8000
+</pre>
+# Puis en chroot :
+<pre>
+wget http://ip:8000/wallpapers/nekosoft-wallpaper-1920x1080.png -O /tmp/wall.png
+</pre>
+
+== Étapes en chroot ==
+# Vérifs : <tt>df -h /</tt>, <tt>cat /etc/os-release</tt>
+# LAMP + outils (apache2, mariadb, php, phpmyadmin, geany, abrowser, borgbackup, openssh-server)
+# Lien phpMyAdmin vers Apache : <tt>a2enconf phpmyadmin</tt>
+# <tt>systemctl enable apache2 mariadb ssh forgejo</tt>
+# Page d'accueil <tt>/var/www/html/index.html</tt> + <tt>info.php</tt>
+# Forgejo 12.0.3 + <tt>/etc/forgejo/app.ini</tt> + service systemd
+# Backup : <tt>/usr/local/bin/nekosoft-backup.sh</tt> + <tt>/etc/cron.d/nekosoft-backup</tt>
+# Bureau : <tt>/usr/share/backgrounds/nekosoft-wallpaper.png</tt>, <tt>/etc/skel</tt>, autostart, LightDM
+# ABrowser : <tt>/usr/lib/abrowser/distribution/policies.json</tt>
+# Nettoyage : <tt>apt clean</tt>, <tt>rm -rf /tmp/*</tt>
+
+== Génération ==
+Cliquer Next dans Cubic pour générer <tt>nekosoft-12.0-amd64.iso</tt>.
+Tester avec :
+<pre>
+bash scripts/boot-test-iso.sh
+</pre>
+Port SSH test : 2223 (la VM dev utilise 2222).
+
+Voir aussi : [[Poste-dev-LAMP]]
+
+[[Catégorie:SAE103]]
