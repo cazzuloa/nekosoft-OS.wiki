@@ -1,0 +1,50 @@
+= Forgejo local =
+
+Script : <tt>scripts/01-forgejo.sh</tt>
+<pre>
+sudo bash 01-forgejo.sh
+</pre>
+
+== Installation ==
+* Version : 12.0.3, binaire amd64 depuis Codeberg
+* Binaire : <tt>/usr/local/bin/forgejo</tt> +x
+* Utilisateur système : <tt>git</tt> (home <tt>/home/git</tt>)
+* Dossiers : <tt>/var/lib/forgejo</tt>, <tt>/etc/forgejo</tt>, <tt>/var/log/forgejo</tt>
+
+== Configuration /etc/forgejo/app.ini ==
+<pre>
+[server]
+DOMAIN = localhost
+HTTP_PORT = 3000
+ROOT_URL = http://localhost:3000/
+
+[database]
+DB_TYPE = sqlite3
+PATH = /var/lib/forgejo/forgejo.db
+
+[repository]
+ROOT = /home/git/repositories
+</pre>
+SQLite choisi pour zéro dépendance, parfait pour un poste dev.
+
+== Service systemd /etc/systemd/system/forgejo.service ==
+<pre>
+[Service]
+User=git
+Group=git
+ExecStart=/usr/local/bin/forgejo web --config /etc/forgejo/app.ini
+Restart=always
+</pre>
+Activation :
+<pre>
+systemctl daemon-reload
+systemctl enable --now forgejo
+</pre>
+
+== Vérification ==
+# <tt>http://localhost:3000</tt> - le premier compte créé est admin
+# <tt>systemctl status forgejo --no-pager</tt>
+
+Voir suite : [[Sauvegarde-Borg]]
+
+[[Catégorie:SAE103]]
