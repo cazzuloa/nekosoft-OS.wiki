@@ -1,0 +1,36 @@
+= Bureau et navigateur =
+
+== Personnalisation LXDE ==
+Script : <tt>scripts/03-desktop.sh</tt>
+<pre>
+sudo bash 03-desktop.sh
+</pre>
+
+* Background par defaut : <tt>/usr/share/backgrounds/nekosoft-wallpaper.png</tt> (644)
+* Config PCManFM : <tt>desktop-items-0.conf</tt> avec <tt>wallpaper_mode=fill</tt>, fond <tt>#1E1B2E</tt>
+* Modèle futurs users : copie vers <tt>/etc/skel/.config/pcmanfm/</tt>
+* Autostart chaque login : <tt>/etc/xdg/autostart/nekosoft-wallpaper.desktop</tt> avec <tt>pcmanfm --set-wallpaper</tt>
+* Bash : prompt <tt>nekosoft</tt> + alias <tt>ll</tt>, <tt>www</tt>, <tt>logs</tt> dans <tt>/etc/skel/.bashrc</tt>
+
+== Navigateur ABrowser ==
+Script : <tt>scripts/04-abrowser.sh</tt>
+<pre>
+sudo bash 04-abrowser.sh
+</pre>
+
+* Français imposé : <tt>update-locale LANG=fr_FR.UTF-8</tt> + paquet <tt>abrowser-locale-fr</tt>
+* uBlock Origin forcé entreprise :
+<pre>
+/usr/lib/abrowser/distribution/policies.json
+/etc/firefox/policies/policies.json
+</pre>
+
+== Vérifications ==
+<pre>
+sudo adduser testnek
+sudo -u testnek cat ~/.config/pcmanfm/default/desktop-items-0.conf
+</pre>
+# Login testnek = fond NekoSoft auto
+# ABrowser : ouvrir <tt>about:policies</tt> — uBlock doit apparaître en force_installed
+
+[[Catégorie:SAE103]]
