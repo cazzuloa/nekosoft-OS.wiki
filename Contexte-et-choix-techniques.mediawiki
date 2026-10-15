@@ -1,0 +1,32 @@
+= Contexte et choix techniques =
+
+== Sujet SAE 103 ==
+Installer et configurer un poste de développement complet, documenté, sauvegardé et personnalisé, à partir d'une base libre.
+
+Baser sur '''Trisquel 12.0 Mini'''.
+
+== Tableau des choix ==
+
+{| class="wikitable"
+! Besoin !! Choix !! Justification soutenance
+|-
+| OS || Trisquel 12 Mini || 100 % libre, LXDE sobre, ISO < 2 Go
+|-
+| Éditeur || Geany + plugins || VSCode non-libre interdit, VSCodium trop lourd pour Mini
+|-
+| LAMP || Apache2 + MariaDB + PHP + phpMyAdmin || Standard SAE, <tt>info.php</tt> et <tt>/phpmyadmin</tt> comme preuves
+|-
+| Forge logicielle || Forgejo 12.0.3 binaire, SQLite || Fork libre de Gitea, zéro dépendance, port 3000, service systemd
+|-
+| Sauvegarde || BorgBackup repokey-blake2 || Chiffrée, dédupliquée, cron quotidien, rétention 7j/4s/6m
+|-
+| Navigateur || ABrowser + locale FR || Rebrand libre de Firefox imposé par Trisquel
+|-
+| Anti-pub || uBlock Origin forcé || Via <tt>policies.json</tt> <tt>force_installed</tt>, non désactivable
+|-
+| Bureau || LXDE + LightDM + /etc/skel || Tout nouvel utilisateur hérite du fond et des alias
+|}
+
+Voir : [[Fabrication-ISO-Cubic]]
+
+[[Catégorie:SAE103]]
