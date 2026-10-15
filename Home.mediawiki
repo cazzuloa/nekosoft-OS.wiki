@@ -1,0 +1,33 @@
+= NekoSoft-OS — Wiki SAE 103 =
+
+'''NekoSoft-OS''' : poste de développement basé sur Trisquel 12.0 Mini (LXDE).
+Projet SAE 103 : Installation d'un poste pour le développement.
+
+== Objectif ==
+Fournir une ISO installable contenant :
+* LAMP + phpMyAdmin + Geany
+* Forgejo local sur port 3000
+* Sauvegarde chiffrée BorgBackup
+* Bureau LXDE personnalisé NekoSoft
+* ABrowser FR + uBlock Origin forcé
+
+== Démarrage rapide en 5 minutes ==
+# Récupérer l'ISO dans l'onglet Releases (fichier <tt>nekosoft-12.0-amd64.iso</tt>)
+# Tester en live :
+<pre>
+bash scripts/boot-test-iso.sh
+</pre>
+# Installer, puis rebooter sur disque :
+<pre>
+bash scripts/boot-disk.sh
+</pre>
+
+== Sommaire du wiki ==
+* [[Contexte-et-choix-techniques]]
+* [[Fabrication-ISO-Cubic]]
+* [[Poste-dev-LAMP]]
+* [[Forgejo-local]]
+* [[Sauvegarde-Borg]]
+* [[Bureau-et-navigateur]]
+
+[[Catégorie:SAE103]]
