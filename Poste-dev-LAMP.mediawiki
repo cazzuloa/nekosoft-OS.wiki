@@ -16,7 +16,7 @@ ln -s /etc/phpmyadmin/apache.conf /etc/apache2/conf-available/phpmyadmin.conf
 a2enconf phpmyadmin
 </pre>
 * Services : <tt>systemctl enable --now apache2 mariadb ssh</tt>
-* MariaDB : <tt>root@localhost</tt> en <tt>mysql_native_password</tt> avec mot de passe <tt>nekosoft-root</tt>
+* MariaDB : <tt>admin@localhost</tt> en <tt>mysql_native_password</tt> avec mot de passe <tt>nekosoft-root</tt>
 * Web : <tt>/var/www/html</tt> en <tt>www-data:www-data 775</tt> + bit <tt>g+s</tt>, dev ajouté au groupe <tt>www-data</tt>
 * Test PHP : <tt>/var/www/html/info.php</tt> avec <tt>phpinfo()</tt>
 
